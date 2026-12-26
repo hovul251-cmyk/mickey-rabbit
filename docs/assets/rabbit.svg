@@ -1,7 +1,76 @@
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <path d="M 50 10 C 20 10 10 30 10 50 C 10 70 20 90 50 90 C 80 90 90 70 90 50 C 90 30 80 10 50 10 Z" fill="#ffc0cb"/>
-  <path d="M 30 40 Q 20 30 20 50 Q 20 70 30 80" stroke="#333" fill="none" stroke-width="4"/>
-  <path d="M 70 60 Q 80 50 80 30 Q 80 10 70 10" stroke="#333" fill="none" stroke-width="4"/>
-  <circle cx="35" cy="45" r="3" fill="#333"/>
-  <circle cx="65" cy="45" r="3" fill="#333"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Пастельный зайчик">
+  <defs>
+    <linearGradient id="fur" x1="70" y1="42" x2="176" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#fff5fb"/>
+      <stop offset="1" stop-color="#f2e2f8"/>
+    </linearGradient>
+    <linearGradient id="earInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd6e4"/>
+      <stop offset="1" stop-color="#ffa9c7"/>
+    </linearGradient>
+    <linearGradient id="bow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7d8fc"/>
+      <stop offset="1" stop-color="#c3a6ef"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ушки -->
+  <g>
+    <g transform="rotate(-8 100 110)">
+      <ellipse cx="87" cy="55" rx="18" ry="52" fill="url(#fur)" stroke="#efd6e6" stroke-width="2.5"/>
+      <ellipse cx="87" cy="58" rx="8.5" ry="33" fill="url(#earInner)" opacity="0.92"/>
+    </g>
+    <g transform="rotate(8 140 110)">
+      <ellipse cx="153" cy="55" rx="18" ry="52" fill="url(#fur)" stroke="#efd6e6" stroke-width="2.5"/>
+      <ellipse cx="153" cy="58" rx="8.5" ry="33" fill="url(#earInner)" opacity="0.92"/>
+    </g>
+  </g>
+
+  <!-- бантик на ушке -->
+  <g>
+    <ellipse cx="141" cy="90" rx="11" ry="7.5" transform="rotate(-22 141 90)" fill="url(#bow)" stroke="#b597e4" stroke-width="1.6"/>
+    <ellipse cx="163" cy="90" rx="11" ry="7.5" transform="rotate(22 163 90)" fill="url(#bow)" stroke="#b597e4" stroke-width="1.6"/>
+    <circle cx="152" cy="90" r="5" fill="#b597e4"/>
+    <circle cx="152" cy="90" r="2" fill="#fff3fb" opacity="0.8"/>
+  </g>
+
+  <!-- тельце -->
+  <ellipse cx="120" cy="186" rx="50" ry="42" fill="url(#fur)" stroke="#efd6e6" stroke-width="2.5"/>
+  <ellipse cx="120" cy="195" rx="31" ry="28" fill="#fffafd" opacity="0.85"/>
+
+  <!-- лапки -->
+  <ellipse cx="79" cy="177" rx="13" ry="18" transform="rotate(-24 79 177)" fill="url(#fur)" stroke="#efd6e6" stroke-width="2.5"/>
+  <ellipse cx="161" cy="177" rx="13" ry="18" transform="rotate(24 161 177)" fill="url(#fur)" stroke="#efd6e6" stroke-width="2.5"/>
+
+  <!-- ступни -->
+  <ellipse cx="91" cy="218" rx="22" ry="12" fill="#fffafd" stroke="#efd6e6" stroke-width="2.5"/>
+  <ellipse cx="149" cy="218" rx="22" ry="12" fill="#fffafd" stroke="#efd6e6" stroke-width="2.5"/>
+  <ellipse cx="91" cy="219" rx="10" ry="5" fill="#ffd3e2"/>
+  <ellipse cx="149" cy="219" rx="10" ry="5" fill="#ffd3e2"/>
+
+  <!-- голова -->
+  <ellipse cx="120" cy="122" rx="62" ry="54" fill="url(#fur)" stroke="#efd6e6" stroke-width="2.5"/>
+
+  <!-- щёчки -->
+  <ellipse cx="77" cy="137" rx="12" ry="7" fill="#ffb9d2" opacity="0.75"/>
+  <ellipse cx="163" cy="137" rx="12" ry="7" fill="#ffb9d2" opacity="0.75"/>
+
+  <!-- глазки -->
+  <ellipse cx="98" cy="118" rx="6.5" ry="7.5" fill="#5b4664"/>
+  <ellipse cx="142" cy="118" rx="6.5" ry="7.5" fill="#5b4664"/>
+  <circle cx="95.8" cy="115" r="2.3" fill="#ffffff"/>
+  <circle cx="139.8" cy="115" r="2.3" fill="#ffffff"/>
+  <circle cx="100.6" cy="121.5" r="1.1" fill="#ffffff" opacity="0.85"/>
+  <circle cx="144.6" cy="121.5" r="1.1" fill="#ffffff" opacity="0.85"/>
+
+  <!-- носик и ротик -->
+  <path d="M113.5 130.5Q120 126 126.5 130.5Q123.5 137 120 138.5Q116.5 137 113.5 130.5Z" fill="#ff8fb4"/>
+  <path d="M120 138.5v3.2c0 3.4-5.2 3.8-7.6 1.4M120 141.7c0 3.4 5.2 3.8 7.6 1.4" fill="none" stroke="#c4829e" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- звёздочки -->
+  <path d="M42 104c1.5 6.5 3.6 8.6 10.1 10.1-6.5 1.5-8.6 3.6-10.1 10.1-1.5-6.5-3.6-8.6-10.1-10.1 6.5-1.5 8.6-3.6 10.1-10.1Z" fill="#d8c4f7" opacity="0.9"/>
+  <path d="M196 58c1.1 4.8 2.7 6.4 7.5 7.5-4.8 1.1-6.4 2.7-7.5 7.5-1.1-4.8-2.7-6.4-7.5-7.5 4.8-1.1 6.4-2.7 7.5-7.5Z" fill="#ffc5da" opacity="0.95"/>
+  <circle cx="197" cy="176" r="4.2" fill="#bfe6d3" opacity="0.9"/>
+  <circle cx="48" cy="166" r="3.4" fill="#ffd6b0" opacity="0.9"/>
 </svg>

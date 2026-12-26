@@ -47,8 +47,8 @@
     try {
       tg.ready();
       tg.expand();
-      if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#eef5fc");
-      if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#eef5fc");
+      if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#fbf2f8");
+      if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#fbf2f8");
     } catch (e) {
       /* ignore */
     }

@@ -38,12 +38,17 @@
 
   var BEAR_ICON =
     '<svg class="icon icon--bear" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true" focusable="false">' +
-    '<circle cx="7.5" cy="9.5" r="4.8" fill="#f3bd78"/><circle cx="24.5" cy="9.5" r="4.8" fill="#f3bd78"/>' +
-    '<circle cx="7.5" cy="9.5" r="2.3" fill="#e39a52"/><circle cx="24.5" cy="9.5" r="2.3" fill="#e39a52"/>' +
-    '<circle cx="16" cy="17.6" r="10.2" fill="#f9cf96"/>' +
-    '<circle cx="12.1" cy="16" r="1.45" fill="#3a2a1a"/><circle cx="19.9" cy="16" r="1.45" fill="#3a2a1a"/>' +
-    '<ellipse cx="16" cy="20.6" rx="4.4" ry="3.4" fill="#fff4e2"/><ellipse cx="16" cy="19.2" rx="1.55" ry="1.15" fill="#3a2a1a"/>' +
-    '<path d="M16 20.3v1.5m0 0c-.7 1-1.9 1-2.5.2m2.5-.2c.7 1 1.9 1 2.5.2" stroke="#3a2a1a" stroke-width=".95" stroke-linecap="round"/>' +
+    '<ellipse cx="10.5" cy="8.5" rx="3.3" ry="7.6" fill="#fff7fc" stroke="#efd6e6" stroke-width=".8"/>' +
+    '<ellipse cx="21.5" cy="8.5" rx="3.3" ry="7.6" fill="#fff7fc" stroke="#efd6e6" stroke-width=".8"/>' +
+    '<ellipse cx="10.5" cy="9" rx="1.45" ry="4.6" fill="#ffb3cf"/>' +
+    '<ellipse cx="21.5" cy="9" rx="1.45" ry="4.6" fill="#ffb3cf"/>' +
+    '<ellipse cx="16" cy="19.2" rx="9.7" ry="8.6" fill="#fff7fc" stroke="#efd6e6" stroke-width=".8"/>' +
+    '<ellipse cx="9.6" cy="21.6" rx="2.1" ry="1.3" fill="#ffb9d2" opacity=".78"/>' +
+    '<ellipse cx="22.4" cy="21.6" rx="2.1" ry="1.3" fill="#ffb9d2" opacity=".78"/>' +
+    '<circle cx="12.6" cy="18.9" r="1.35" fill="#5b4664"/><circle cx="19.4" cy="18.9" r="1.35" fill="#5b4664"/>' +
+    '<circle cx="12.1" cy="18.4" r=".46" fill="#fff"/><circle cx="18.9" cy="18.4" r=".46" fill="#fff"/>' +
+    '<path d="M14.8 21.2Q16 20.2 17.2 21.2Q16.6 22.4 16 22.7Q15.4 22.4 14.8 21.2Z" fill="#ff8fb4"/>' +
+    '<path d="M16 22.7v.6c0 .7-1 1-1.5.4m1.5-.4c0 .7 1 1 1.5.4" stroke="#c4829e" stroke-width=".65" stroke-linecap="round"/>' +
     "</svg>";
 
   function icon(name, cls) {
@@ -365,7 +370,7 @@
     canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var colors = ["#3390ec", "#56b0ff", "#ffb347", "#ff8a5c", "#57c99a", "#a78bfa", "#ffd76a", "#ffffff"];
+    var colors = ["#c9b6f2", "#f7a8c8", "#ffd6ae", "#ffb3bf", "#a9e6c6", "#d8c4f7", "#ffe2a8", "#ffffff"];
     var pieces = [];
     var reduced = w < 420;
     var count = reduced ? 80 : 130;
