@@ -450,7 +450,7 @@ async def test_admin_bears_chats_stats_flow(web_env, env):
     assert resp.status == 200
     data = await resp.json()
     assert data["ok"] is True
-    assert any("мишк" in m["text"].lower() for m in tg.messages_to(5001))
+    assert any("зайчик" in m["text"].lower() for m in tg.messages_to(5001))
 
     # Пользователь видит статус issued.
     resp = await client.get("/api/state", headers=referrer)
@@ -689,7 +689,7 @@ async def test_broadcast_validation_and_lifecycle(web_env, env):
         msgs = [m for m in tg.messages_to(uid) if m["text"] == "Привет всем!"]
         assert len(msgs) == 1
         markup = msgs[0]["reply_markup"]
-        assert markup["inline_keyboard"][0][0]["url"] == "https://t.me/test_bot/app"
+        assert markup["inline_keyboard"][0][0]["web_app"]["url"] == "https://hovul251-cmyk.github.io/mickey-rabbit/"
         assert "Открыть раздачу" in markup["inline_keyboard"][0][0]["text"]
 
     # Заблокировавший бота помечен и больше не получает рассылок.

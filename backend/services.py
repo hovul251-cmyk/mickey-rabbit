@@ -90,6 +90,7 @@ class GiveawayService:
         self.tg = tg
         self.crypto = crypto
         self.bot_username: str = (settings.bot_username or getattr(tg, "username", "") or "").strip().lstrip("@")
+        self.frontend_url: str = (settings.frontend_url or "").strip() or "https://hovul251-cmyk.github.io/mickey-rabbit/"
         self._check_alert_at: dict[int, float] = {}
         # Администраторы, добавленные через панель (кэш таблицы admins).
         self._extra_admins: set[int] = set()
@@ -325,19 +326,30 @@ class GiveawayService:
         return int(telegram_id) < limit
 
     def app_link(self, start_param: str | None = None) -> str | None:
-        username = (self.settings.bot_username or self.bot_username or getattr(self.tg, "username", "") or "").strip().lstrip("@")
-        if not username:
-            return None
-        base = f"https://t.me/{username}/{self.settings.app_short_name}"
-        if start_param:
-            base += f"?startapp={quote(start_param, safe='')}"
-        return base
+        """Ссылка на приложение или реферальная ссылка через /start.
 
-    def _app_button(self, text: str = "🎁 Открыть приложение") -> dict[str, Any] | None:
-        link = self.app_link()
-        if not link:
+        Реферальная ссылка ведёт в чат с ботом (`?start=ref_<id>`), чтобы не зависеть
+        от short name Mini App в BotFather. Бот запомнит реферера и пришлёт кнопку
+        открытия приложения.
+        """
+        if start_param:
+            username = (
+                self.settings.bot_username
+                or self.bot_username
+                or getattr(self.tg, "username", "")
+                or ""
+            ).strip().lstrip("@")
+            if not username:
+                return None
+            return f"https://t.me/{username}?start={quote(start_param, safe='')}"
+        return self.frontend_url or None
+
+    def _app_button(self, text: str = "🐰 Открыть раздачу") -> dict[str, Any] | None:
+        """Inline-кнопка, открывающая Mini App напрямую (без short name BotFather)."""
+        url = self.frontend_url
+        if not url:
             return None
-        return {"inline_keyboard": [[{"text": text, "url": link}]]}
+        return {"inline_keyboard": [[{"text": text, "web_app": {"url": url}}]]}
 
     @staticmethod
     def _display_name(user: User) -> str:
@@ -439,7 +451,7 @@ class GiveawayService:
         pending_chat_ids = [chat_id_to_pk[int(cid)] for cid in pending_rows if int(cid) in chat_id_to_pk]
         first_name = user.first_name or "Друг"
         share_text = (
-            f"🧸 {first_name}, держи шанс забрать Telegram-мишку! "
+            f"🐰 {first_name}, держи шанс забрать пастельного зайчика! "
             f"Подпишись на каналы по ссылке и участвуй в раздаче:"
         )
         return {
@@ -809,7 +821,7 @@ class GiveawayService:
             cfg = await self._read_config(session)
         required = cfg.required_referrals
         admin_text = (
-            "🎉 Пора выдать мишку!\n\n"
+            "🎉 Пора выдать зайчика!\n\n"
             f"{display} выполнил все условия: приглашено {qualified} из {required} друзей.\n\n"
             "Открой приложение → «Админ» → «Мишки», чтобы отметить выдачу."
         )
@@ -818,9 +830,9 @@ class GiveawayService:
             f"{extra_user_text}"
             "🎉 Ты выполнил все условия!\n"
             f"Засчитано друзей: {qualified} из {required}.\n\n"
-            "Заявка уже у администратора — мишка будет выдан в ближайшее время. 🧸"
+            "Заявка уже у администратора — зайчик будет выдан в ближайшее время. 🐰"
         )
-        await self._send_safe(user_id, user_text, reply_markup=self._app_button("🧸 Открыть раздачу"))
+        await self._send_safe(user_id, user_text, reply_markup=self._app_button("🐰 Открыть раздачу"))
 
     async def _notify_referrer_qualified(self, referrer_id: int, referred_name: str) -> None:
         async with self.sessions() as session:
@@ -1205,8 +1217,8 @@ class GiveawayService:
             await self._send_safe(
                 user_id,
                 "✅ Оплата получена! Спасибо за участие.\n"
-                "Твоя реферальная ссылка уже доступна в приложении — приглашай друзей и забирай мишку. 🧸",
-                reply_markup=self._app_button("🧸 Открыть раздачу"),
+                "Твоя реферальная ссылка уже доступна в приложении — приглашай друзей и забирай зайчика. 🐰",
+                reply_markup=self._app_button("🐰 Открыть раздачу"),
             )
             if became_ready:
                 await self._notify_ready(user_id)
@@ -1244,8 +1256,8 @@ class GiveawayService:
 
         try:
             invoice_url = await self.tg.create_invoice_link(
-                title="Участие в раздаче «Мишка»",
-                description=f"Доступ к реферальной ссылке и участие в розыгрыше мишки. Цена: {cfg.price_stars} ⭐",
+                title="Участие в раздаче «Зайчик»",
+                description=f"Доступ к реферальной ссылке и участие в розыгрыше зайчика. Цена: {cfg.price_stars} ⭐",
                 payload=payload,
                 currency=STARS_CURRENCY,
                 prices=[{"label": "Участие в раздаче", "amount": int(cfg.price_stars)}],
@@ -1310,7 +1322,7 @@ class GiveawayService:
             invoice = await self.crypto.create_invoice(
                 asset=asset,
                 amount=cfg.price_gram,
-                description="Участие в раздаче «Мишка» — доступ к реферальной ссылке.",
+                description="Участие в раздаче «Зайчик» — доступ к реферальной ссылке.",
                 payload=payload,
             )
         except CryptoBotError as exc:
@@ -1619,8 +1631,8 @@ class GiveawayService:
                 bears = await self._collect_bears(session)
         await self._send_safe(
             target_id,
-            "🎁 Администратор отметил, что мишка тебе выдан!\nСпасибо за участие в раздаче. 🧸",
-            reply_markup=self._app_button("🧸 Открыть раздачу"),
+            "🎁 Администратор отметил, что зайчик тебе выдан!\nСпасибо за участие в раздаче. 🐰",
+            reply_markup=self._app_button("🐰 Открыть раздачу"),
         )
         return {**bears, "message": "Мишка отмечен как выданный"}
 
@@ -1995,9 +2007,9 @@ class GiveawayService:
         self._extra_admins.add(target_id)
         await self._send_safe(
             target_id,
-            "🛡 Тебе выданы права администратора раздачи «Мишка».\n"
+            "🛡 Тебе выданы права администратора раздачи «Зайчик».\n"
             "Открой приложение и нажми «Админ» в шапке — там выдача мишек, каналы, статистика, администраторы и рассылка.",
-            reply_markup=self._app_button("🧸 Открыть раздачу"),
+            reply_markup=self._app_button("🐰 Открыть раздачу"),
         )
         payload = await self.admin_list_admins(actor_id)
         return {**payload, "message": "Администратор добавлен"}
@@ -2053,11 +2065,7 @@ class GiveawayService:
         if referrer_id is not None:
             await self.save_pending_referral(user_id, referrer_id)
 
-        start_param = f"ref_{referrer_id}" if referrer_id is not None else None
-        link = self.app_link(start_param) or self.app_link()
-        reply_markup = None
-        if link:
-            reply_markup = {"inline_keyboard": [[{"text": "🧸 Открыть раздачу", "url": link}]]}
+        reply_markup = self._app_button("🐰 Открыть раздачу")
 
         async with self.sessions() as session:
             cfg = await self._read_config(session)
@@ -2073,7 +2081,7 @@ class GiveawayService:
                 )
             invite_step = len(steps) + 1
             steps.append(f"{invite_step}. Пригласи {cfg.required_referrals} друзей по своей ссылке.")
-            steps.append(f"{invite_step + 1}. Когда все друзья будут засчитаны, администратор выдаст тебе мишку.")
+            steps.append(f"{invite_step + 1}. Когда все друзья будут засчитаны, администратор выдаст тебе зайчика.")
             body = (
                 "Как участвовать в раздаче:\n\n"
                 + "\n".join(steps)
@@ -2083,8 +2091,8 @@ class GiveawayService:
         else:
             name = sender.get("first_name") or "друг"
             body = (
-                f"Привет, {name}! 🧸\n\n"
-                "Здесь разыгрывается Telegram-мишка.\n"
+                f"Привет, {name}! 🐰\n\n"
+                "Здесь разыгрывается пастельный зайчик.\n"
                 "Подпишись на каналы, пригласи друзей — и он твой.\n\n"
                 "Нажми кнопку ниже, чтобы открыть раздачу."
             )

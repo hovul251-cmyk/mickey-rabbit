@@ -17,7 +17,7 @@ async def test_full_referral_flow_and_issue(env):
     # Реферер заходит первым.
     ref_state = await register(service, 5001, name="Иван", username="ivan")
     assert ref_state["qualified_referrals"] == 0
-    assert ref_state["referral_link"] == "https://t.me/test_bot/app?startapp=ref_5001"
+    assert ref_state["referral_link"] == "https://t.me/test_bot?start=ref_5001"
     assert ref_state["required_chats"][0]["title"]
     assert (await service.check_subscriptions(5001))["ok"] is True
 
@@ -66,7 +66,7 @@ async def test_full_referral_flow_and_issue(env):
     assert ref_state["subscriptions_ok"] is True
     assert ref_state["status"] == "ready"
     assert ref_state["eligible"] is True
-    assert any("Пора выдать мишку" in m["text"] for m in tg.messages_to(ADMIN_ID))
+    assert any("Пора выдать зайчика" in m["text"] for m in tg.messages_to(ADMIN_ID))
     assert any("Ты выполнил все условия" in m["text"] for m in tg.messages_to(5001))
 
     # Админ видит, кому пора выдать мишку.
@@ -91,7 +91,7 @@ async def test_full_referral_flow_and_issue(env):
     state = await service.get_state(5001)
     assert state["status"] == "issued"
     assert state["issued_bear"] is True
-    assert any("мишка тебе выдан" in m["text"] for m in tg.messages_to(5001))
+    assert any("зайчик тебе выдан" in m["text"] for m in tg.messages_to(5001))
     assert (await service.admin_get_bears())["ready"] == []
 
     # Повторная выдача идемпотентна.
@@ -450,7 +450,7 @@ async def test_bot_start_records_pending_referral(env):
     msgs = tg.messages_to(7001)
     assert msgs and "Привет, Коля" in msgs[0]["text"]
     button = msgs[0]["reply_markup"]["inline_keyboard"][0][0]
-    assert button["url"] == "https://t.me/test_bot/app?startapp=ref_5001"
+    assert button["web_app"]["url"] == "https://hovul251-cmyk.github.io/mickey-rabbit/"
 
     # Сообщение /help тоже отвечает кнопкой.
     await service.handle_bot_start({**message, "text": "/help"})

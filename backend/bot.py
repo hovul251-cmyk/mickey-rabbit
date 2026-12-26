@@ -40,7 +40,7 @@ class BotRunner:
         try:
             await self.tg.set_my_commands(
                 [
-                    {"command": "start", "description": "🧸 Открыть раздачу"},
+                    {"command": "start", "description": "🐰 Открыть раздачу"},
                     {"command": "help", "description": "Как участвовать"},
                 ]
             )

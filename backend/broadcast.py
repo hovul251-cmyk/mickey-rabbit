@@ -109,7 +109,7 @@ class BroadcastManager:
     def _markup(self) -> dict[str, Any] | None:
         if not self.app_link:
             return None
-        return {"inline_keyboard": [[{"text": "🧸 Открыть раздачу", "url": self.app_link}]]}
+        return {"inline_keyboard": [[{"text": "🐰 Открыть раздачу", "web_app": {"url": self.app_link}}]]}
 
     async def _run(self, job: BroadcastJob, text: str) -> None:
         try:

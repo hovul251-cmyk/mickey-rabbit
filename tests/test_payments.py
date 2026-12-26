@@ -181,7 +181,7 @@ async def test_payments_hide_referral_link_until_stars_paid(env):
     state = await service.get_state(5001)
     assert state["paid"] is True
     assert state["payment_required"] is False
-    assert state["referral_link"] == "https://t.me/test_bot/app?startapp=ref_5001"
+    assert state["referral_link"] == "https://t.me/test_bot?start=ref_5001"
     assert any("Оплата получена" in m["text"] for m in tg.messages_to(5001))
 
     # Повторное уведомление о том же платеже идемпотентно.
@@ -232,7 +232,7 @@ async def test_cryptobot_invoice_check_active_paid_expired(env):
     assert paid["paid"] is True
     assert paid["status"] == "paid"
     assert paid["state"]["payment_required"] is False
-    assert paid["state"]["referral_link"] == "https://t.me/test_bot/app?startapp=ref_6001"
+    assert paid["state"]["referral_link"] == "https://t.me/test_bot?start=ref_6001"
     assert any("Оплата получена" in m["text"] for m in env.tg.messages_to(6001))
 
     # Повторная проверка не дублирует сообщение.
@@ -456,7 +456,7 @@ async def test_payment_api_stars_dev_confirm_flow(web_env):
     confirmed = await resp.json()
     assert confirmed["paid"] is True
     assert confirmed["state"]["payment_required"] is False
-    assert confirmed["state"]["referral_link"] == "https://t.me/test_bot/app?startapp=ref_5000000042"
+    assert confirmed["state"]["referral_link"] == "https://t.me/test_bot?start=ref_5000000042"
 
     resp = await client.get("/api/state", headers=user)
     state = (await resp.json())["state"]
@@ -498,7 +498,7 @@ async def test_payment_api_cryptobot_flow(web_env, env):
     paid = await resp.json()
     assert paid["paid"] is True
     assert paid["status"] == "paid"
-    assert paid["state"]["referral_link"] == "https://t.me/test_bot/app?startapp=ref_5000000077"
+    assert paid["state"]["referral_link"] == "https://t.me/test_bot?start=ref_5000000077"
 
     # В демо-режиме кнопка «Проверить оплату» для CryptoBot тоже работает через dev-confirm.
     user2 = dev_headers(5000000079, first_name="Ольга")

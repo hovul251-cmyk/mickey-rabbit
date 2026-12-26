@@ -95,6 +95,7 @@ class Settings:
     admin_ids: frozenset[int] = field(default_factory=frozenset)
     app_short_name: str = "app"
     bot_username: str = ""
+    frontend_url: str = "https://hovul251-cmyk.github.io/mickey-rabbit/"
     required_referrals: int = 5
     payments_enabled: bool = False
     price_stars: int = 50
@@ -132,6 +133,7 @@ class Settings:
             admin_ids=_parse_ids(os.getenv("ADMIN_IDS")),
             app_short_name=(os.getenv("APP_SHORT_NAME") or "app").strip().lstrip("/") or "app",
             bot_username=(os.getenv("BOT_USERNAME") or "").strip().lstrip("@"),
+            frontend_url=(os.getenv("FRONTEND_URL") or "https://hovul251-cmyk.github.io/mickey-rabbit/").strip(),
             required_referrals=max(1, _parse_int(os.getenv("REQUIRED_REFERRALS"), 5)),
             payments_enabled=_parse_bool(os.getenv("PAYMENTS_ENABLED"), False),
             price_stars=max(1, _parse_int(os.getenv("PRICE_STARS"), 50)),
