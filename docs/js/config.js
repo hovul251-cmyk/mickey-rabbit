@@ -14,7 +14,8 @@
 (function () {
   var host = String(window.location.hostname || "");
   var isLocal = host === "localhost" || host === "127.0.0.1" || host === "::1";
+  var isOwnBackend = isLocal || /\.onrender\.com$/i.test(host);
   window.BEAR_CONFIG = {
-    API_BASE_URL: isLocal ? "" : "https://e26hs4-ip-46-53-220-46.tunnelmole.net",
+    API_BASE_URL: isOwnBackend ? "" : "https://bear-giveaway-vk2o.onrender.com",
   };
 })();
